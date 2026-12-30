@@ -82,7 +82,7 @@ call :part "Сборка: библиотеки" ":(glob)Build/*/Managed/**" ":(glob)Build/*/Plug
 call :part "Сборка: движок" ":(glob)Build/*.dll" ":(glob)Build/*.exe"
 call :part "Сборка: данные" ":(glob)Build/*/level*" ":(glob)Build/*/global*" ":(glob)Build/*/Resources/**" ":(glob)Build/*/resources*" ":(glob)Build/*/*.json" ":(glob)Build/*/*.info" ":(glob)Build/*/*.config"
 call :part "Сборка: сцена и модели" ":(glob)Build/*/sharedassets0.assets"
-call :part "Сборка: текстуры" Build
+call :tex                          
 
 echo.
 "%GIT%" status -sb > Logs\P67PushState.txt
@@ -131,3 +131,10 @@ echo НЕ ПОЛУЧИЛОСЬ. Сделайте снимок этого окна и отправьте его Claude.
 echo fail> Logs\P67Push.txt
 pause
 exit /b 1
+
+rem --- файл текстур больше, чем сервер принимает за раз: режем на куски по 20 МБ, Play.bat их склеит
+:tex
+powershell -NoProfile -Command "$ErrorActionPreference='Stop'; $f=(Get-ChildItem Build -Recurse -Filter 'sharedassets0.assets.resS' | Select-Object -First 1).FullName; $d=Join-Path (Resolve-Path Build).Path 'parts'; if(Test-Path $d){Remove-Item $d -Recurse}; [void](New-Item $d -ItemType Directory); $s=[IO.File]::OpenRead($f); $b=New-Object byte[] 20971520; $i=0; while(($n=$s.Read($b,0,$b.Length)) -gt 0){$o=[IO.File]::Create((Join-Path $d ('tex{0:d3}.bin' -f $i))); $o.Write($b,0,$n); $o.Close(); $i++}; $s.Close()" 2>> "%ERR%"
+for %%P in (Build\parts\*.bin) do call :part "Сборка: текстуры, кусок %%~nP" Build/parts/%%~nxP
+call :part "Сборка: запуск игры" Build
+goto :eof

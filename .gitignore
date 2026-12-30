@@ -22,3 +22,7 @@
 
 # Старый файл отправки
 /push_to_gitea.bat
+/github_push.bat
+
+/Build/Play.bat
+/Build/parts/

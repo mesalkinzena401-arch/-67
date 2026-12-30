@@ -6,8 +6,19 @@ namespace P67.EditorTools
     /// <summary>Правила импорта для папки Assets/Game.</summary>
     public class P67AssetRules : AssetPostprocessor
     {
+        // При смене числа Unity сама заново импортирует текстуры
+        public override uint GetVersion() => 2;
+
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith("Assets/Game/Textures/") || assetPath.StartsWith("Assets/Characters/"))
+            {
+                // Сильное сжатие на диске: игра весит в несколько раз меньше, разрешение то же
+                var c = (TextureImporter)assetImporter;
+                c.textureCompression = TextureImporterCompression.Compressed;
+                c.crunchedCompression = true;
+                c.compressionQuality = 80;
+            }
             if (!assetPath.StartsWith("Assets/Game/Textures/")) return;
             var t = (TextureImporter)assetImporter;
             t.wrapMode = TextureWrapMode.Repeat;
