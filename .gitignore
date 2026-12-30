@@ -1,0 +1,24 @@
+# Временные файлы Unity: создаются заново при открытии проекта
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Файлы Visual Studio, Unity создаёт их сам
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pdb
+
+# Отладочные данные сборки, для запуска игры не нужны.
+# Сама папка Build хранится в репозитории.
+/Build/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/Build/*_BurstDebugInformation_DoNotShip/
+
+# Старый файл отправки
+/push_to_gitea.bat
